@@ -5,6 +5,8 @@
   --color-surface: #f4f6f8;
   --color-accent: #1d5fd1;
   --color-accent-text: #ffffff;
+  --color-hero-text: #ffffff;
+  --color-hero-overlay: rgb(0 0 0 / 0.6);
   --font-body: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   --gutter: max(1.25rem, calc((100% - 64rem) / 2));
   --radius: 0.5rem;
@@ -75,7 +77,13 @@ main > section:nth-child(even) {
 }
 
 .hero {
+  padding-block: 7rem;
   text-align: center;
+  color: var(--color-hero-text);
+  background:
+    linear-gradient(var(--color-hero-overlay), var(--color-hero-overlay)),
+    url("../images/hero.jpg") center / cover no-repeat,
+    var(--color-text);
 }
 
 .hero h1 {
@@ -85,7 +93,7 @@ main > section:nth-child(even) {
 }
 
 .hero p {
-  color: var(--color-muted);
+  color: var(--color-hero-text);
   font-size: 1.125rem;
 }
 
