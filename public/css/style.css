@@ -102,13 +102,20 @@ main > section:nth-child(even) {
   background: var(--color-surface);
 }
 
+/* Assez haute pour montrer les musiciens en entier : la photo est en 4:3,
+   donc 75vw, sans dépasser la hauteur de l'écran. */
 .hero {
+  min-height: min(75vw, 100svh);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
   padding-block: calc(var(--header-height) + 7vw) 7rem;
   text-align: center;
   color: var(--color-hero-text);
   background:
     linear-gradient(var(--color-hero-overlay), var(--color-hero-overlay)),
-    url("../images/hero.jpg") center 15% / cover no-repeat,
+    url("../images/hero.jpg") center 45% / cover no-repeat,
     var(--color-text);
 }
 
