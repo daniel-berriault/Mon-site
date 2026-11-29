@@ -108,7 +108,7 @@ main > section:nth-child(even) {
   color: var(--color-hero-text);
   background:
     linear-gradient(var(--color-hero-overlay), var(--color-hero-overlay)),
-    url("../images/hero.jpg") center / cover no-repeat,
+    url("../images/hero.jpg") center 15% / cover no-repeat,
     var(--color-text);
 }
 
