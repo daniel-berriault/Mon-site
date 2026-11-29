@@ -103,7 +103,7 @@ main > section:nth-child(even) {
 }
 
 .hero {
-  padding-block: calc(var(--header-height) + 5rem) 7rem;
+  padding-block: calc(var(--header-height) + 7vw) 7rem;
   text-align: center;
   color: var(--color-hero-text);
   background:
