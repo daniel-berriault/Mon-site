@@ -6,6 +6,16 @@ if (yearEl) {
   yearEl.setAttribute("datetime", year);
 }
 
+// En-tête : fond noir dès que la page défile
+const header = document.querySelector(".site-header");
+if (header) {
+  const updateHeader = () => {
+    header.classList.toggle("is-scrolled", window.scrollY > 10);
+  };
+  updateHeader();
+  window.addEventListener("scroll", updateHeader, { passive: true });
+}
+
 // Formulaire de contact : message de confirmation (à brancher sur un vrai service d'envoi)
 const form = document.querySelector(".contact-form");
 if (form) {
