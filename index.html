@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mon site</title>
+  <meta name="description" content="Bienvenue sur mon site.">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/main.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <a class="site-title" href="index.html">Mon site</a>
+    <nav aria-label="Navigation principale">
+      <ul class="main-menu">
+        <li><a href="index.html" aria-current="page">Accueil</a></li>
+        <li><a href="#a-propos">À propos</a></li>
+        <li><a href="#services">Services</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero" aria-labelledby="hero-title">
+      <h1 id="hero-title">Bienvenue sur mon site</h1>
+      <p>Une courte phrase d’introduction qui présente ce que vous faites.</p>
+      <a class="call-to-action" href="#contact">Me contacter</a>
+    </section>
+
+    <section id="a-propos" class="about" aria-labelledby="about-title">
+      <h2 id="about-title">À propos</h2>
+      <p>Présentez-vous ici : votre parcours, vos valeurs et ce qui vous distingue.</p>
+    </section>
+
+    <section id="services" class="services" aria-labelledby="services-title">
+      <h2 id="services-title">Services</h2>
+      <ul class="service-list">
+        <li>
+          <article class="service">
+            <h3>Service un</h3>
+            <p>Description du premier service.</p>
+          </article>
+        </li>
+        <li>
+          <article class="service">
+            <h3>Service deux</h3>
+            <p>Description du deuxième service.</p>
+          </article>
+        </li>
+        <li>
+          <article class="service">
+            <h3>Service trois</h3>
+            <p>Description du troisième service.</p>
+          </article>
+        </li>
+      </ul>
+    </section>
+
+    <section id="contact" class="contact" aria-labelledby="contact-title">
+      <h2 id="contact-title">Contact</h2>
+      <form class="contact-form" action="#" method="post">
+        <p>
+          <label for="name">Nom</label>
+          <input id="name" name="name" type="text" autocomplete="name" required>
+        </p>
+        <p>
+          <label for="email">Courriel</label>
+          <input id="email" name="email" type="email" autocomplete="email" required>
+        </p>
+        <p>
+          <label for="message">Message</label>
+          <textarea id="message" name="message" rows="5" required></textarea>
+        </p>
+        <p>
+          <button type="submit">Envoyer</button>
+        </p>
+        <p class="form-status" role="status" hidden></p>
+      </form>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>© <time class="current-year" datetime="2026">2026</time> Mon site</p>
+  </footer>
+</body>
+</html>
