@@ -1,0 +1,8 @@
+{
+  "name": "mon-site",
+  "compatibility_date": "2026-06-01",
+  "assets": {
+    "directory": "./public"
+  },
+  "previews": {}
+}
