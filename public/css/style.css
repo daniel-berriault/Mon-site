@@ -140,6 +140,46 @@ main > section:nth-child(even) {
   margin: 0 0 1rem;
 }
 
+/* Vidéo d'arrière-plan : un iframe ne connaît pas object-fit, on le
+   dimensionne en 16:9 assez grand pour couvrir la section, puis on centre.
+   La photo reste dessous le temps que la vidéo charge. */
+.hero {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+}
+
+.hero-video {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  container-type: size;
+  pointer-events: none;
+}
+
+.hero-video iframe {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: max(100cqw, 177.78cqh);
+  height: max(100cqh, 56.25cqw);
+  border: 0;
+  translate: -50% -50%;
+}
+
+.hero-video::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--color-hero-overlay);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-video {
+    display: none;
+  }
+}
+
 .hero-logo {
   display: block;
   width: min(100%, 36rem);
