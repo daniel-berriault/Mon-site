@@ -10,7 +10,7 @@
   --color-hero-text: #ffffff;
   --color-hero-overlay: rgb(33 33 48 / 0.6);
   --color-header-text: #ffffff;
-  --color-header-scrolled: #212130;
+  --color-header-scrolled: #84181c;
   /* Section prestations sur fond foncé */
   --color-dark-bg: #560905;
   --color-dark-text: #f8f5f1;
@@ -134,9 +134,17 @@ main > section:nth-child(even) {
 }
 
 .hero h1 {
+  align-self: stretch;
   font-size: clamp(2rem, 5vw, 3.25rem);
   line-height: 1.15;
   margin: 0 0 1rem;
+}
+
+.hero-logo {
+  display: block;
+  width: min(100%, 36rem);
+  height: auto;
+  margin-inline: auto;
 }
 
 .hero p {
