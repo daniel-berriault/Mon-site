@@ -41,6 +41,20 @@ updateMoreButtons();
 window.addEventListener("resize", updateMoreButtons);
 document.fonts?.ready.then(updateMoreButtons);
 
+// Quintette : les cartes apparaissent en cascade à l'arrivée dans la section.
+// Sans JavaScript, la classe reveal-ready n'est jamais posée : tout reste visible.
+const memberList = document.querySelector(".member-list");
+if (memberList && "IntersectionObserver" in window) {
+  memberList.classList.add("reveal-ready");
+  const observer = new IntersectionObserver((entries) => {
+    if (entries.some((entry) => entry.isIntersecting)) {
+      memberList.classList.add("is-visible");
+      observer.disconnect();
+    }
+  }, { threshold: 0.2 });
+  observer.observe(memberList);
+}
+
 // Formulaire de contact : message de confirmation (à brancher sur un vrai service d'envoi)
 const form = document.querySelector(".contact-form");
 if (form) {

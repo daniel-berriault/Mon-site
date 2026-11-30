@@ -282,13 +282,109 @@ main > section.about {
   color: var(--color-dark-muted);
 }
 
-/* Le quintette : photo du pont sous un voile bordeaux */
+/* Le quintette : photo du pont sous un voile noir, en parallaxe.
+   La photo est sur un calque plus haut que la section, qui glisse moins
+   vite que la page pendant le défilement (animation liée au scroll).
+   Navigateurs sans cette fonction : fond fixe, même impression. */
 main > section.quintet {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
   color: var(--color-dark-text);
+  background: #000;
+  view-timeline: --quintet;
+}
+
+.quintet::before {
+  content: "";
+  position: absolute;
+  inset: -20% 0;
+  z-index: -1;
   background:
     linear-gradient(var(--color-quintet-overlay), var(--color-quintet-overlay)),
-    url("../images/quintette-pont.jpg") center / cover no-repeat,
-    var(--color-wine);
+    url("../images/quintette-pont.jpg") center / cover no-repeat;
+}
+
+@supports (animation-timeline: view()) {
+  .quintet::before {
+    animation: quintet-parallax linear both;
+    animation-timeline: --quintet;
+  }
+}
+
+@supports not (animation-timeline: view()) {
+  .quintet::before {
+    inset: 0;
+    background-attachment: fixed;
+  }
+}
+
+@keyframes quintet-parallax {
+  from {
+    transform: translateY(-12%);
+  }
+  to {
+    transform: translateY(12%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .quintet::before {
+    inset: 0;
+    animation: none;
+    background-attachment: scroll;
+  }
+}
+
+/* Cartes des musiciens : apparition en cascade quand la section entre
+   à l'écran (classes posées par main.js), et relief au survol. */
+.member-list.reveal-ready > li {
+  opacity: 0;
+  transform: translateY(2rem);
+  transition: opacity 0.7s ease, transform 0.7s ease;
+}
+
+.member-list.reveal-ready.is-visible > li {
+  opacity: 1;
+  transform: none;
+}
+
+.member-list.reveal-ready > li:nth-child(2) { transition-delay: 0.1s; }
+.member-list.reveal-ready > li:nth-child(3) { transition-delay: 0.2s; }
+.member-list.reveal-ready > li:nth-child(4) { transition-delay: 0.3s; }
+.member-list.reveal-ready > li:nth-child(5) { transition-delay: 0.4s; }
+
+.member {
+  transition: transform 0.35s ease;
+}
+
+.member:hover,
+.member:focus-within {
+  transform: translateY(-0.5rem);
+}
+
+.member:hover .member-photo,
+.member:focus-within .member-photo {
+  border-style: solid;
+  border-color: var(--color-apricot);
+  box-shadow: 0 1rem 2rem rgb(0 0 0 / 0.5), 0 0 1.5rem rgb(234 146 94 / 0.25);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .member-list.reveal-ready > li,
+  .member {
+    transition: none;
+    transform: none;
+  }
+
+  .member-list.reveal-ready > li {
+    opacity: 1;
+  }
+
+  .member:hover,
+  .member:focus-within {
+    transform: none;
+  }
 }
 
 .quintet .eyebrow {
@@ -323,6 +419,7 @@ main > section.quintet {
   text-transform: uppercase;
   color: var(--color-dark-muted);
   background: var(--color-brick);
+  transition: border-color 0.35s ease, box-shadow 0.35s ease;
 }
 
 .member h3 {
