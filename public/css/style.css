@@ -90,7 +90,8 @@ a {
 }
 
 .site-title {
-  font-weight: 700;
+  font-family: var(--font-heading);
+  font-weight: 400;
   font-size: 1.25rem;
   color: var(--color-header-text);
   text-decoration: none;
