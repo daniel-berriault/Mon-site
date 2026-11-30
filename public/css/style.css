@@ -22,7 +22,7 @@
   --color-red: #b13026;
   --color-coral: #c8574d;
   --color-apricot: #ea925e;
-  --color-quintet-overlay: rgb(86 9 5 / 0.85);
+  --color-quintet-overlay: rgb(0 0 0 / 0.75);
   --header-height: 4.5rem;
   --font-body: "Jost", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   --font-heading: "Google Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
@@ -353,36 +353,75 @@ main > section.quintet {
   line-clamp: none;
 }
 
+/* Bouton texte : pas de fond ni de bordure, un trait qui se dessine
+   et une flèche qui glisse au survol */
 .member-more {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
   margin-top: auto;
-  padding: 0.6rem 1.25rem;
+  padding: 0.25rem 0;
   border: 0;
-  border-radius: 999px;
   font: inherit;
-  font-size: 0.9rem;
+  font-size: 0.85rem;
   font-weight: 600;
-  color: var(--color-wine);
-  background: var(--color-apricot);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-apricot);
+  background: none;
   cursor: pointer;
-  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.member-more[hidden] {
+  display: none;
+}
+
+.member-more::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  height: 1px;
+  background: currentColor;
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.3s ease;
 }
 
 .member-more::after {
-  content: " →" / "";
+  content: "→" / "";
+  transition: transform 0.3s ease;
 }
 
 .member-more[aria-expanded="true"]::after {
-  content: " ↑" / "";
+  content: "↑" / "";
 }
 
-.member-more:hover {
-  color: var(--color-accent-text);
-  background: var(--color-red);
+.member-more:hover::before,
+.member-more:focus-visible::before {
+  transform: scaleX(1);
+}
+
+.member-more:hover::after {
+  transform: translateX(0.25rem);
+}
+
+.member-more[aria-expanded="true"]:hover::after {
+  transform: translateY(-0.2rem);
 }
 
 .member-more:focus-visible {
   outline: 2px solid var(--color-apricot);
-  outline-offset: 3px;
+  outline-offset: 4px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .member-more::before,
+  .member-more::after {
+    transition: none;
+  }
 }
 
 /* Services */
