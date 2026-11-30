@@ -16,6 +16,13 @@
   --color-dark-text: #f8f5f1;
   --color-dark-muted: #efe5d8;
   --color-dark-accent: #c89458;
+  /* Section quintette : rouges et orangé */
+  --color-wine: #560905;
+  --color-brick: #84181c;
+  --color-red: #b13026;
+  --color-coral: #c8574d;
+  --color-apricot: #ea925e;
+  --color-quintet-overlay: rgb(86 9 5 / 0.85);
   --header-height: 4.5rem;
   --font-body: "Jost", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   --font-heading: "Google Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
@@ -273,6 +280,109 @@ main > section.about {
 
 .about .offer p {
   color: var(--color-dark-muted);
+}
+
+/* Le quintette : photo du pont sous un voile bordeaux */
+main > section.quintet {
+  color: var(--color-dark-text);
+  background:
+    linear-gradient(var(--color-quintet-overlay), var(--color-quintet-overlay)),
+    url("../images/quintette-pont.jpg") center / cover no-repeat,
+    var(--color-wine);
+}
+
+.quintet .eyebrow {
+  color: var(--color-apricot);
+}
+
+.member-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr));
+  gap: 1.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.member {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  height: 100%;
+}
+
+.member-photo {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  border: 1px dashed var(--color-coral);
+  border-radius: var(--radius);
+  font-size: 0.875rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--color-dark-muted);
+  background: var(--color-brick);
+}
+
+.member h3 {
+  margin: 1rem 0 0.25rem;
+  font-size: 1.125rem;
+}
+
+.member-role {
+  margin: 0 0 0.75rem;
+  color: var(--color-apricot);
+}
+
+/* Biographie coupée à 3 lignes, dépliée par le bouton (main.js) */
+.member-bio {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+  line-clamp: 3;
+  overflow: hidden;
+  margin: 0 0 1rem;
+  font-size: 0.95rem;
+  color: var(--color-dark-muted);
+}
+
+.member-bio.is-expanded {
+  display: block;
+  -webkit-line-clamp: unset;
+  line-clamp: none;
+}
+
+.member-more {
+  margin-top: auto;
+  padding: 0.6rem 1.25rem;
+  border: 0;
+  border-radius: 999px;
+  font: inherit;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--color-wine);
+  background: var(--color-apricot);
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.member-more::after {
+  content: " →" / "";
+}
+
+.member-more[aria-expanded="true"]::after {
+  content: " ↑" / "";
+}
+
+.member-more:hover {
+  color: var(--color-accent-text);
+  background: var(--color-red);
+}
+
+.member-more:focus-visible {
+  outline: 2px solid var(--color-apricot);
+  outline-offset: 3px;
 }
 
 /* Services */
