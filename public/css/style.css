@@ -309,59 +309,16 @@ main > section.services {
   color: var(--color-accent-text);
 }
 
-/* Le quintette : photo du pont sous un voile noir, en parallaxe.
-   La photo est sur un calque plus haut que la section, qui glisse moins
-   vite que la page pendant le défilement (animation liée au scroll).
-   Navigateurs sans cette fonction : fond fixe, même impression. */
+/* Le quintette : photo du pont fixe sous un voile noir, comme la section
+   Contact. Sur iOS, le fond fixe n'est pas pris en charge : la photo
+   défile simplement avec la section. */
 main > section.quintet {
-  position: relative;
-  isolation: isolate;
-  overflow: hidden;
   color: var(--color-dark-text);
-  background: #000;
-  view-timeline: --quintet;
-  cursor: zoom-in;
-}
-
-.quintet::before {
-  content: "";
-  position: absolute;
-  inset: -20% 0;
-  z-index: -1;
   background:
     linear-gradient(var(--color-quintet-overlay), var(--color-quintet-overlay)),
-    url("../images/quintette-pont.jpg") center / cover no-repeat;
-}
-
-@supports (animation-timeline: view()) {
-  .quintet::before {
-    animation: quintet-parallax linear both;
-    animation-timeline: --quintet;
-  }
-}
-
-@supports not (animation-timeline: view()) {
-  .quintet::before {
-    inset: 0;
-    background-attachment: fixed;
-  }
-}
-
-@keyframes quintet-parallax {
-  from {
-    transform: translateY(-12%);
-  }
-  to {
-    transform: translateY(12%);
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .quintet::before {
-    inset: 0;
-    animation: none;
-    background-attachment: scroll;
-  }
+    url("../images/quintette-pont.jpg") center / cover no-repeat fixed,
+    #000;
+  cursor: zoom-in;
 }
 
 /* Cartes des musiciens : apparition en cascade quand la section entre
@@ -619,5 +576,6 @@ main > section.contact {
 .site-footer {
   padding: 2rem var(--gutter);
   text-align: center;
-  color: var(--color-muted);
+  color: var(--color-accent-text);
+  background: var(--color-coral);
 }
