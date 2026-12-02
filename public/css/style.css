@@ -23,6 +23,7 @@
   --color-coral: #c8574d;
   --color-apricot: #ea925e;
   --color-quintet-overlay: rgb(0 0 0 / 0.75);
+  --color-charcoal: #1f1d1c;
   --color-contact-overlay: rgb(0 0 0 / 0.7);
   --header-height: 4.5rem;
   --font-body: "Jost", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
@@ -35,6 +36,17 @@
 *::before,
 *::after {
   box-sizing: border-box;
+}
+
+/* Texte lu par les lecteurs d'écran mais invisible à l'écran */
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
 }
 
 /* Les liens d'ancre ne doivent pas finir cachés sous l'en-tête fixe */
@@ -417,7 +429,7 @@ main > section.quintet {
   color: var(--color-apricot);
 }
 
-/* Biographie coupée à 3 lignes, dépliée par le bouton (main.js) */
+/* Aperçu de la biographie coupé à 3 lignes ; la suite est sur la page du musicien */
 .member-bio {
   display: -webkit-box;
   -webkit-box-orient: vertical;
@@ -429,13 +441,7 @@ main > section.quintet {
   color: var(--color-dark-muted);
 }
 
-.member-bio.is-expanded {
-  display: block;
-  -webkit-line-clamp: unset;
-  line-clamp: none;
-}
-
-/* Bouton texte : pas de fond ni de bordure, un trait qui se dessine
+/* Lien texte vers la page du musicien : un trait qui se dessine
    et une flèche qui glisse au survol */
 .member-more {
   position: relative;
@@ -444,19 +450,12 @@ main > section.quintet {
   gap: 0.4rem;
   margin-top: auto;
   padding: 0.25rem 0;
-  border: 0;
-  font: inherit;
   font-size: 0.85rem;
   font-weight: 600;
   letter-spacing: 0.08em;
   text-transform: uppercase;
   color: var(--color-apricot);
-  background: none;
-  cursor: pointer;
-}
-
-.member-more[hidden] {
-  display: none;
+  text-decoration: none;
 }
 
 .member-more::before {
@@ -477,10 +476,6 @@ main > section.quintet {
   transition: transform 0.3s ease;
 }
 
-.member-more[aria-expanded="true"]::after {
-  content: "↑" / "";
-}
-
 .member-more:hover::before,
 .member-more:focus-visible::before {
   transform: scaleX(1);
@@ -488,10 +483,6 @@ main > section.quintet {
 
 .member-more:hover::after {
   transform: translateX(0.25rem);
-}
-
-.member-more[aria-expanded="true"]:hover::after {
-  transform: translateY(-0.2rem);
 }
 
 .member-more:focus-visible {
@@ -503,6 +494,91 @@ main > section.quintet {
   .member-more::before,
   .member-more::after {
     transition: none;
+  }
+}
+
+/* Pages des musiciens : texte sur fond anthracite à gauche, photo
+   pleine hauteur à droite. Sur mobile, la photo passe au-dessus. */
+main > section.musician-hero {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  min-height: 100svh;
+  padding: 0;
+  color: var(--color-dark-text);
+  background: var(--color-charcoal);
+}
+
+.musician-text {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  padding: calc(var(--header-height) + 3rem) clamp(1.5rem, 8vw, 8rem) 4rem;
+}
+
+.musician-intro {
+  width: 100%;
+  max-width: 32rem;
+  padding-bottom: 2rem;
+  border-bottom: 2px solid var(--color-apricot);
+}
+
+.musician-intro .eyebrow {
+  color: var(--color-apricot);
+}
+
+.musician-intro h1 {
+  margin: 0;
+  font-size: clamp(3rem, 7vw, 6rem);
+  line-height: 1;
+}
+
+.musician-lead {
+  max-width: 32rem;
+  margin: 2rem 0 2.5rem;
+  font-size: 1.25rem;
+  color: var(--color-dark-muted);
+}
+
+.musician-photo {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.button-outline {
+  padding: 0.65rem 1.5rem;
+  border: 2px solid var(--color-apricot);
+  border-radius: 0.3rem;
+  color: var(--color-apricot);
+  text-decoration: none;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.button-outline:hover,
+.button-outline:focus-visible {
+  color: var(--color-charcoal);
+  background: var(--color-apricot);
+}
+
+.button-outline:focus-visible {
+  outline: 2px solid var(--color-apricot);
+  outline-offset: 3px;
+}
+
+@media (max-width: 48rem) {
+  main > section.musician-hero {
+    grid-template-columns: 1fr;
+  }
+
+  .musician-photo {
+    order: -1;
+    height: 60svh;
+  }
+
+  .musician-text {
+    padding-top: 3rem;
   }
 }
 
