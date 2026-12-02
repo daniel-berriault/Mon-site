@@ -23,6 +23,7 @@
   --color-coral: #c8574d;
   --color-apricot: #ea925e;
   --color-quintet-overlay: rgb(0 0 0 / 0.75);
+  --color-contact-overlay: rgb(0 0 0 / 0.7);
   --header-height: 4.5rem;
   --font-body: "Jost", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   --font-heading: "Forum", Georgia, "Times New Roman", serif;
@@ -562,7 +563,21 @@ main > section.quintet {
   margin-top: 0;
 }
 
-/* Contact */
+/* Contact : photo du groupe fixe (elle ne défile pas avec la page)
+   sous un voile noir. Sur iOS, le fond fixe n'est pas pris en charge :
+   la photo défile simplement avec la section. */
+main > section.contact {
+  color: var(--color-dark-text);
+  background:
+    linear-gradient(var(--color-contact-overlay), var(--color-contact-overlay)),
+    url("../images/contact-fond.jpg") center / cover no-repeat fixed,
+    #000;
+}
+
+.contact .form-status {
+  color: var(--color-apricot);
+}
+
 .contact-form {
   max-width: 36rem;
 }
@@ -584,8 +599,8 @@ main > section.quintet {
 
 .contact-form input:focus,
 .contact-form textarea:focus {
-  outline: 2px solid var(--color-accent);
-  outline-offset: 1px;
+  outline: 2px solid var(--color-apricot);
+  outline-offset: 2px;
 }
 
 .form-status {
