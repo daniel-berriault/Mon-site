@@ -98,6 +98,9 @@ a {
   }
 }
 
+/* Pages des musiciens : pas de grande image sous le menu, il est
+   d'emblée de la même couleur qu'au défilement */
+.musician-page .site-header,
 .site-header.is-scrolled {
   background: var(--color-header-scrolled);
 }
