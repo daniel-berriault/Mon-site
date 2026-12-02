@@ -497,18 +497,23 @@ main > section.quintet {
   }
 }
 
-/* Pages des musiciens : texte sur fond anthracite à gauche, photo
-   pleine hauteur à droite. Sur mobile, la photo passe au-dessus. */
+/* Pages des musiciens : texte sur fond bordeaux à gauche, photo à droite.
+   La photo est plus haute que l'écran ; le texte reste collé en place
+   pendant qu'elle défile. Sur mobile, la photo passe au-dessus. */
 main > section.musician-hero {
   display: grid;
   grid-template-columns: 1fr 1fr;
   min-height: 100svh;
   padding: 0;
   color: var(--color-dark-text);
-  background: var(--color-charcoal);
+  background: var(--color-wine);
 }
 
 .musician-text {
+  position: sticky;
+  top: 0;
+  align-self: start;
+  height: 100svh;
   display: flex;
   flex-direction: column;
   align-items: flex-start;
@@ -544,6 +549,7 @@ main > section.musician-hero {
   display: block;
   width: 100%;
   height: 100%;
+  min-height: 160svh;
   object-fit: cover;
 }
 
@@ -575,9 +581,12 @@ main > section.musician-hero {
   .musician-photo {
     order: -1;
     height: 60svh;
+    min-height: 0;
   }
 
   .musician-text {
+    position: static;
+    height: auto;
     padding-top: 3rem;
   }
 }
