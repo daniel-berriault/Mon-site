@@ -573,9 +573,73 @@ main > section.contact {
 }
 
 /* Pied de page */
+/* Coordonnées à gauche, logo à droite ; empilés et centrés sur mobile */
 .site-footer {
-  padding: 2rem var(--gutter);
-  text-align: center;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2rem;
+  padding: 3rem var(--gutter);
   color: var(--color-accent-text);
-  background: var(--color-coral);
+  background: var(--color-header-scrolled);
+}
+
+.footer-contact {
+  font-style: normal;
+}
+
+.footer-contact ul {
+  display: grid;
+  gap: 0.75rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.footer-contact a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  color: inherit;
+  text-decoration: none;
+}
+
+.footer-contact a:hover,
+.footer-contact a:focus-visible {
+  text-decoration: underline;
+  text-underline-offset: 0.3em;
+}
+
+.footer-contact a:focus-visible {
+  outline: 2px solid var(--color-apricot);
+  outline-offset: 4px;
+}
+
+.icon {
+  flex-shrink: 0;
+  fill: none;
+  stroke: var(--color-apricot);
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.footer-copyright {
+  margin: 1.5rem 0 0;
+  font-size: 0.875rem;
+  color: var(--color-dark-muted);
+}
+
+.footer-logo {
+  display: block;
+  width: min(100%, 14rem);
+  height: auto;
+}
+
+@media (max-width: 40rem) {
+  .site-footer {
+    flex-direction: column;
+    text-align: center;
+  }
 }
