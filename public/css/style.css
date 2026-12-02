@@ -217,6 +217,10 @@ main > section:nth-child(even) {
   cursor: pointer;
 }
 
+.hero .call-to-action {
+  background: var(--color-wine);
+}
+
 .call-to-action:hover,
 .contact-form button:hover {
   filter: brightness(1.1);
@@ -288,10 +292,14 @@ main > section.services {
   color: var(--color-dark-muted);
 }
 
-/* Cartes de services sur fond foncé : voile clair translucide */
+/* Cartes de services : corail plein, texte blanc (le crème manquait de contraste) */
 .services .service {
-  background: rgb(255 255 255 / 0.06);
-  border: 1px solid rgb(255 255 255 / 0.12);
+  color: var(--color-accent-text);
+  background: var(--color-coral);
+}
+
+.services .service p {
+  color: var(--color-accent-text);
 }
 
 /* Le quintette : photo du pont sous un voile noir, en parallaxe.
