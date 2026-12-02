@@ -272,17 +272,26 @@ main > section:nth-child(even) {
 
 /* Variante foncée de la section prestations (sélecteur plus précis
    que l'alternance des sections pour passer devant) */
-main > section.about {
+main > section.about,
+main > section.services {
   color: var(--color-dark-text);
   background: var(--color-dark-bg);
 }
 
-.about .eyebrow {
+.about .eyebrow,
+.services .eyebrow {
   color: var(--color-dark-accent);
 }
 
-.about .offer p {
+.about .offer p,
+.services .service p {
   color: var(--color-dark-muted);
+}
+
+/* Cartes de services sur fond foncé : voile clair translucide */
+.services .service {
+  background: rgb(255 255 255 / 0.06);
+  border: 1px solid rgb(255 255 255 / 0.12);
 }
 
 /* Le quintette : photo du pont sous un voile noir, en parallaxe.
