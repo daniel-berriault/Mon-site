@@ -222,6 +222,12 @@ main > section:nth-child(even) {
   background: var(--color-wine);
 }
 
+/* Orangé clair : le blanc y serait illisible, texte bordeaux */
+.contact-form button {
+  color: var(--color-wine);
+  background: var(--color-apricot);
+}
+
 .call-to-action:hover,
 .contact-form button:hover {
   filter: brightness(1.1);
@@ -314,6 +320,7 @@ main > section.quintet {
   color: var(--color-dark-text);
   background: #000;
   view-timeline: --quintet;
+  cursor: zoom-in;
 }
 
 .quintet::before {
