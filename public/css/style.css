@@ -314,10 +314,10 @@ main > section.services {
   color: var(--color-dark-muted);
 }
 
-/* Cartes de services : corail plein, texte blanc (le crème manquait de contraste) */
+/* Cartes de services : fond anthracite, texte blanc */
 .services .service {
   color: var(--color-accent-text);
-  background: var(--color-coral);
+  background: var(--color-charcoal);
 }
 
 .services .service p {
