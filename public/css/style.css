@@ -361,8 +361,6 @@ main > section.quintet {
 
 .member:hover .member-photo,
 .member:focus-within .member-photo {
-  border-style: solid;
-  border-color: var(--color-apricot);
   box-shadow: 0 1rem 2rem rgb(0 0 0 / 0.5), 0 0 1.5rem rgb(234 146 94 / 0.25);
 }
 
@@ -408,14 +406,13 @@ main > section.quintet {
   place-items: center;
   width: 100%;
   aspect-ratio: 4 / 5;
-  border: 1px dashed var(--color-coral);
   border-radius: var(--radius);
   font-size: 0.875rem;
   letter-spacing: 0.1em;
   text-transform: uppercase;
   color: var(--color-dark-muted);
   background: var(--color-member-bg);
-  transition: border-color 0.35s ease, box-shadow 0.35s ease;
+  transition: box-shadow 0.35s ease;
 }
 
 .member h3 {
