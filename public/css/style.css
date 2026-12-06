@@ -9,7 +9,7 @@
   --color-accent-text: #ffffff;
   --color-hero-text: #ffffff;
   --color-hero-overlay: rgb(0 0 0 / 0.65);
-  --color-header-text: #ffffff;
+  --color-header-text: var(--color-heading);
   --color-header-scrolled: #242425;
   /* Section prestations sur fond foncé */
   --color-dark-bg: #242425;
