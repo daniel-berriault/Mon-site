@@ -412,7 +412,15 @@ main > section.quintet {
   text-transform: uppercase;
   color: var(--color-dark-muted);
   background: var(--color-member-bg);
+  overflow: hidden;
   transition: box-shadow 0.35s ease;
+}
+
+.member-photo img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
 }
 
 .member h3 {
