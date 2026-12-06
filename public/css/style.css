@@ -502,7 +502,7 @@ main > section.musician-hero {
   min-height: 100svh;
   padding: 0;
   color: var(--color-dark-text);
-  background: var(--color-wine);
+  background: var(--color-dark-bg);
 }
 
 .musician-text {
