@@ -425,75 +425,28 @@ main > section.quintet {
   color: var(--color-apricot);
 }
 
-/* Aperçu de la biographie coupé à 3 lignes ; la suite est sur la page du musicien */
-.member-bio {
-  display: -webkit-box;
-  -webkit-box-orient: vertical;
-  -webkit-line-clamp: 3;
-  line-clamp: 3;
-  overflow: hidden;
-  margin: 0 0 1rem;
-  font-size: 0.95rem;
-  color: var(--color-dark-muted);
-}
-
-/* Lien texte vers la page du musicien : un trait qui se dessine
-   et une flèche qui glisse au survol */
-.member-more {
-  position: relative;
-  display: inline-flex;
-  align-items: center;
-  gap: 0.4rem;
-  margin-top: auto;
-  padding: 0.25rem 0;
-  font-size: 0.85rem;
-  font-weight: 600;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--color-apricot);
+/* La photo et le nom mènent tous deux à la page du musicien */
+.member-photo,
+.member-name {
   text-decoration: none;
 }
 
-.member-more::before {
-  content: "";
-  position: absolute;
-  left: 0;
-  bottom: 0;
-  width: 100%;
-  height: 1px;
-  background: currentColor;
-  transform: scaleX(0);
-  transform-origin: left;
-  transition: transform 0.3s ease;
+.member-name {
+  color: inherit;
+  text-underline-offset: 0.2em;
 }
 
-.member-more::after {
-  content: "→" / "";
-  transition: transform 0.3s ease;
+.member-name:hover,
+.member-name:focus-visible {
+  text-decoration: underline;
 }
 
-.member-more:hover::before,
-.member-more:focus-visible::before {
-  transform: scaleX(1);
-}
-
-.member-more:hover::after {
-  transform: translateX(0.25rem);
-}
-
-.member-more:focus-visible {
+.member-name:focus-visible {
   outline: 2px solid var(--color-apricot);
   outline-offset: 4px;
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .member-more::before,
-  .member-more::after {
-    transition: none;
-  }
-}
-
-/* Pages des musiciens : texte sur fond bordeaux à gauche, photo à droite.
+/* Pages des musiciens : texte sur fond anthracite à gauche, photo à droite.
    La photo est plus haute que l'écran ; le texte reste collé en place
    pendant qu'elle défile. Sur mobile, la photo passe au-dessus. */
 main > section.musician-hero {
