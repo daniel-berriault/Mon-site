@@ -13,8 +13,8 @@
   --color-header-scrolled: #242425;
   /* Section prestations sur fond foncé */
   --color-dark-bg: #242425;
-  --color-dark-text: #f8f5f1;
-  --color-dark-muted: #efe5d8;
+  --color-dark-text: var(--color-body-text);
+  --color-dark-muted: var(--color-body-text);
   --color-dark-accent: #c89458;
   /* Section quintette : rouges et orangé */
   --color-wine: #560905;
@@ -24,6 +24,9 @@
   --color-apricot: #ea925e;
   --color-quintet-overlay: rgb(0 0 0 / 0.75);
   --color-member-bg: #242425;
+  --color-heading: #ffe2d0;
+  --color-body-text: #ceada2;
+  --color-button: #ea9f6e;
   --color-charcoal: #1f1d1c;
   --color-contact-overlay: rgb(0 0 0 / 0.7);
   --header-height: 4.5rem;
@@ -59,7 +62,7 @@ body {
   margin: 0;
   font-family: var(--font-body);
   line-height: 1.6;
-  color: var(--color-text);
+  color: var(--color-body-text);
   background: var(--color-bg);
 }
 
@@ -69,6 +72,7 @@ h3 {
   font-family: var(--font-heading);
   /* Forum n'existe qu'en graisse normale : pas de faux gras */
   font-weight: 400;
+  color: var(--color-heading);
 }
 
 a {
@@ -215,10 +219,11 @@ main > section:nth-child(even) {
 }
 
 .hero p {
-  color: var(--color-hero-text);
+  color: var(--color-body-text);
   font-size: 1.125rem;
 }
 
+/* Orangé clair : le blanc y serait illisible, texte bordeaux */
 .call-to-action,
 .contact-form button {
   display: inline-block;
@@ -228,20 +233,10 @@ main > section:nth-child(even) {
   border-radius: var(--radius);
   font: inherit;
   font-weight: 600;
-  color: var(--color-accent-text);
-  background: var(--color-accent);
+  color: var(--color-wine);
+  background: var(--color-button);
   text-decoration: none;
   cursor: pointer;
-}
-
-.hero .call-to-action {
-  background: var(--color-wine);
-}
-
-/* Orangé clair : le blanc y serait illisible, texte bordeaux */
-.contact-form button {
-  color: var(--color-wine);
-  background: var(--color-apricot);
 }
 
 .call-to-action:hover,
@@ -315,14 +310,14 @@ main > section.services {
   color: var(--color-dark-muted);
 }
 
-/* Cartes de services : fond anthracite, texte blanc */
+/* Cartes de services : fond anthracite */
 .services .service {
-  color: var(--color-accent-text);
+  color: var(--color-body-text);
   background: var(--color-charcoal);
 }
 
 .services .service p {
-  color: var(--color-accent-text);
+  color: var(--color-body-text);
 }
 
 /* Le quintette : photo du pont fixe sous un voile noir, comme la section
@@ -559,9 +554,9 @@ main > section.musician-hero {
 
 .button-outline {
   padding: 0.65rem 1.5rem;
-  border: 2px solid var(--color-apricot);
+  border: 2px solid var(--color-button);
   border-radius: 0.3rem;
-  color: var(--color-apricot);
+  color: var(--color-button);
   text-decoration: none;
   transition: background-color 0.2s ease, color 0.2s ease;
 }
@@ -569,11 +564,11 @@ main > section.musician-hero {
 .button-outline:hover,
 .button-outline:focus-visible {
   color: var(--color-charcoal);
-  background: var(--color-apricot);
+  background: var(--color-button);
 }
 
 .button-outline:focus-visible {
-  outline: 2px solid var(--color-apricot);
+  outline: 2px solid var(--color-button);
   outline-offset: 3px;
 }
 
@@ -670,7 +665,7 @@ main > section.contact {
   justify-content: space-between;
   gap: 2rem;
   padding: 3rem var(--gutter);
-  color: var(--color-accent-text);
+  color: var(--color-body-text);
   background: var(--color-header-scrolled);
 }
 
