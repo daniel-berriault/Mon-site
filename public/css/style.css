@@ -23,6 +23,7 @@
   --color-coral: #c8574d;
   --color-apricot: #ea925e;
   --color-quintet-overlay: rgb(0 0 0 / 0.75);
+  --color-member-bg: #242425;
   --color-charcoal: #1f1d1c;
   --color-contact-overlay: rgb(0 0 0 / 0.7);
   --header-height: 4.5rem;
@@ -418,7 +419,7 @@ main > section.quintet {
   letter-spacing: 0.1em;
   text-transform: uppercase;
   color: var(--color-dark-muted);
-  background: var(--color-brick);
+  background: var(--color-member-bg);
   transition: border-color 0.35s ease, box-shadow 0.35s ease;
 }
 
